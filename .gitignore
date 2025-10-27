@@ -1,0 +1,15 @@
+.DS_Store
+*.log
+*.pyc
+*.pyo
+*.pyd
+*.so
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
+venv/
+.env
+*.env
+flexforge-476413-1ca66b13a5e6.json
