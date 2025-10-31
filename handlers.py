@@ -9,8 +9,10 @@ from urllib.parse import urlparse, parse_qs
 from states import OrderState
 from utils import GoogleSheetsManager, create_yookassa_payment, get_yookassa_payment_status
 from config import OWNER_ID
+from pricing import router as pricing_router
 
 router = Router()
+router.include_router(pricing_router)
 
 # Initialize Google Sheets Manager (assuming a fixed spreadsheet name for now)
 gsheets_manager = GoogleSheetsManager("FlexForge Orders") # Replace with your spreadsheet name
@@ -67,14 +69,19 @@ async def command_start_handler(message: Message, state: FSMContext) -> None:
                 return
 
     await state.clear()
-    keyboard = InlineKeyboardMarkup(inline_keyboard=[
-        [
-            InlineKeyboardButton(text="Своя модель → консультация", callback_data="consultation"),
-        ],
-        [
-            InlineKeyboardButton(text="Из каталога", callback_data="from_catalog"),
+    keyboard = InlineKeyboardMarkup(
+        inline_keyboard=[
+            [
+                InlineKeyboardButton(text="Своя модель → консультация", callback_data="consultation"),
+            ],
+            [
+                InlineKeyboardButton(text="Из каталога", callback_data="from_catalog"),
+            ],
+            [
+                InlineKeyboardButton(text="💰 Оценка стоимости", callback_data="pricing"),
+            ],
         ]
-    ])
+    )
     await message.answer("Добро пожаловать в FlexForge! Выберите вариант:", reply_markup=keyboard)
 
 @router.callback_query(F.data == "consultation")

@@ -9,3 +9,7 @@ class OrderState(StatesGroup):
     entering_contact = State()
     confirming_order = State()
     waiting_for_payment = State()
+
+
+class PricingState(StatesGroup):
+    gathering = State()
